@@ -54,10 +54,10 @@ export default function Page() {
       <div className="flex h-1/3 w-full flex-wrap items-center gap-4 border-b bg-gray-800 p-2 md:ml-auto md:h-full md:w-1/3 md:max-w-60">
         <button
           className={clsx(
-            'mt-auto w-full rounded-lg p-2 font-bold transition-colors',
+            'mt-auto w-full rounded-lg p-2 font-bold transition hover:scale-[1.02] md:hover:scale-105',
             isPlaying
-              ? 'bg-amber-700 transition hover:scale-105 hover:bg-amber-800'
-              : 'bg-blue-700 transition hover:scale-105 hover:bg-blue-800'
+              ? 'bg-amber-700 hover:bg-amber-800'
+              : 'bg-blue-700 hover:bg-blue-800'
           )}
           onClick={handleGameToggle}
         >
