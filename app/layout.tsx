@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
 import '@/app/ui/globals.css';
+import { Inter } from "next/font/google";
+import { cn } from "@/lib/utils";
+
+const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   title: 'Chomp Duel',
@@ -8,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`h-full antialiased`}>
+    <html lang="ru" className={cn("h-full", "antialiased", "font-sans", inter.variable)}>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
