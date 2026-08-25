@@ -7,11 +7,11 @@ import clsx from 'clsx';
 import {
   Combobox,
   ComboboxContent,
-  ComboboxEmpty,
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
 } from '@/components/ui/combobox';
+import { Slider } from '@/components/ui/slider';
 
 export enum ButtonState {
   Selected,
@@ -21,6 +21,8 @@ export enum ButtonState {
 }
 
 export default function Page() {
+  const comboboxItems = ['Cлучайно(по умолчанию)', 'Бот', 'Игрок'] as const;
+
   const [cells, setCells] = useState<Record<number, ButtonState>>(
     Object.fromEntries(
       Array.from({ length: 16 }, (_, i) => [i + 1, ButtonState.Disabled])
@@ -60,6 +62,31 @@ export default function Page() {
         </div>
       </div>
       <div className="flex h-1/3 w-full flex-wrap items-center gap-4 border-b bg-gray-800 p-2 md:ml-auto md:h-full md:w-1/3 md:max-w-60">
+        <div className="mt-2 mb-auto flex h-fit w-full flex-col justify-between gap-3">
+          <div>
+            <Slider
+              id="depth-of-thought-slider"
+              defaultValue={[2]}
+              max={7}
+              min={0}
+              step={1}
+              disabled={isPlaying}
+            />
+          </div>
+          <Combobox items={comboboxItems} disabled={isPlaying}>
+            <ComboboxInput placeholder="Выберите кто ходит первый"></ComboboxInput>
+            <ComboboxContent>
+              <ComboboxList>
+                {(item) => (
+                  <ComboboxItem key={item} value={item}>
+                    {item}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+        </div>
+
         <button
           className={clsx(
             'mt-auto w-full rounded-lg p-2 font-bold transition hover:scale-[1.02] md:hover:scale-105',
