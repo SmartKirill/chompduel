@@ -4,6 +4,14 @@ import Link from 'next/link';
 import Board from '@/components/Board';
 import { useState } from 'react';
 import clsx from 'clsx';
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from '@/components/ui/combobox';
 
 export enum ButtonState {
   Selected,
