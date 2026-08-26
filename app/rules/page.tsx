@@ -2,8 +2,11 @@ import Link from 'next/link';
 
 export default function Page() {
   return (
-    <div className="flex h-screen w-full flex-col bg-black text-white">
-      <Link href="../" className="m-2 h-10 w-30 rounded-2xl bg-blue-950 p-2">
+    <div className="flex h-screen w-full flex-col gap-5 bg-gray-900 p-2 text-white">
+      <Link
+        href="../"
+        className="flex h-10 w-30 items-center justify-center rounded-2xl bg-blue-950 p-2"
+      >
         ←Назад
       </Link>
       <h1>

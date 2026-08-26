@@ -48,14 +48,12 @@ export default function Page() {
 
   return (
     <div className="flex h-screen w-full flex-col bg-gray-900 text-white md:flex-row">
-      <div className="flex">
-        <Link
-          href="../"
-          className="m-2 flex h-10 w-30 items-center justify-center rounded-2xl bg-blue-950 p-2"
-        >
-          ←Назад
-        </Link>
-      </div>
+      <Link
+        href="../"
+        className="m-2 flex h-10 w-30 items-center justify-center rounded-2xl bg-blue-950 p-2"
+      >
+        ←Назад
+      </Link>
       <div className="flex h-full w-full items-center justify-center p-2 md:w-2/3 md:p-4">
         <div className="relative w-full max-w-80 overflow-hidden rounded-2xl shadow-2xl md:h-full md:max-w-fit">
           <Board cells={cells} setCells={setCells} />
@@ -74,7 +72,7 @@ export default function Page() {
             />
           </div>
           <Combobox items={comboboxItems} disabled={isPlaying}>
-            <ComboboxInput placeholder="Выберите кто ходит первый"></ComboboxInput>
+            <ComboboxInput placeholder="Выберите, кто ходит первый"></ComboboxInput>
             <ComboboxContent>
               <ComboboxList>
                 {(item) => (
