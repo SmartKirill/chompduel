@@ -1,5 +1,5 @@
 import { Dispatch, SetStateAction } from 'react';
-import Cell from '@/components/Cell';
+import Cell from '@/components/game/Cell';
 import { ButtonState } from '@/app/game/page';
 
 interface BoardProps {

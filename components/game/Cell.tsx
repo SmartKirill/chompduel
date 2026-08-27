@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import { cn } from '@/lib/utils';
 import { ButtonState } from '@/app/game/page';
 
 export interface CellProps {
@@ -11,7 +11,7 @@ export default function Cell({ id, state, onClick }: CellProps) {
   return (
     <button
       id={id}
-      className={clsx(
+      className={cn(
         'border border-white/10 transition disabled:bg-black',
         state === ButtonState.Selected && 'bg-indigo-300',
         state === ButtonState.ReadyToMove &&
