@@ -6,14 +6,19 @@ import {
   ComboboxInput,
 } from '@/components/ui/combobox';
 import { Label } from '@/components/ui/label';
+import { GameState, WhoStartState } from '@/lib/types';
+import { Dispatch, SetStateAction } from 'react';
 
 interface ComboboxProps {
-  isPlaying: boolean;
+  gameState: GameState;
+  setValue: Dispatch<SetStateAction<WhoStartState>>;
 }
 
-export default function WhoStartCombobox({ isPlaying }: ComboboxProps) {
-  const comboboxItems = ['Cлучайно(по умолчанию)', 'Бот', 'Игрок'] as const;
-
+export default function WhoStartCombobox({
+  gameState,
+  setValue,
+}: ComboboxProps) {
+  const comboboxItems = Object.values(WhoStartState);
   return (
     <div>
       <Label className="mb-1" id="who-start-combobox">
@@ -22,8 +27,10 @@ export default function WhoStartCombobox({ isPlaying }: ComboboxProps) {
       <Combobox
         id="who-start-combobox"
         items={comboboxItems}
-        disabled={isPlaying}
-        onInputValueChange={() => {}}
+        disabled={gameState !== 'NotStarted'}
+        onValueChange={(value) => {
+          setValue(value as WhoStartState);
+        }}
       >
         <ComboboxInput readOnly />
         <ComboboxContent>

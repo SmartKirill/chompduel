@@ -2,19 +2,20 @@
 
 import { Slider } from '@/components/ui/slider';
 import { Label } from '@/components/ui/label';
-import { useState } from 'react';
+import { Dispatch, SetStateAction } from 'react';
+import { GameState } from '@/lib/types';
 
 interface SliderProps {
-  isPlaying: boolean;
-  defaultValue: number[];
+  gameState: GameState;
+  value: number[];
+  setValue: Dispatch<SetStateAction<number[]>>;
 }
 
-export default function DepthOfThouthSlider({
-  isPlaying,
-  defaultValue,
+export default function DepthOfThoughtSlider({
+  gameState,
+  value,
+  setValue,
 }: SliderProps) {
-  const [value, setValue] = useState<number[]>(defaultValue);
-
   return (
     <div>
       <div className="mb-1 flex justify-between">
@@ -27,7 +28,7 @@ export default function DepthOfThouthSlider({
         max={7}
         min={0}
         step={1}
-        disabled={isPlaying}
+        disabled={gameState !== 'NotStarted'}
         onValueChange={(value) => setValue(value)}
       />
     </div>

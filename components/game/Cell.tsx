@@ -1,25 +1,32 @@
 import { cn } from '@/lib/utils';
-import { ButtonState } from '@/app/game/page';
+import { type GameState, type ButtonState } from '@/lib/types';
 
 export interface CellProps {
   id: string;
-  state: ButtonState;
+  buttonState: ButtonState;
+  gameState: GameState;
   onClick: () => void;
 }
 
-export default function Cell({ id, state, onClick }: CellProps) {
+export default function Cell({
+  id,
+  buttonState,
+  gameState,
+  onClick,
+}: CellProps) {
   return (
     <button
       id={id}
       className={cn(
         'border border-white/10 transition disabled:bg-black',
-        state === ButtonState.Selected && 'bg-indigo-300',
-        state === ButtonState.ReadyToMove &&
-          'bg-indigo-700 hover:bg-indigo-600',
-        state === ButtonState.NotReadyToMove &&
-          'bg-indigo-800 hover:bg-indigo-900'
+        buttonState === 'Selected' && 'bg-indigo-300',
+        buttonState === 'ReadyToMove' && 'bg-indigo-700 hover:bg-indigo-600',
+        buttonState === 'NotReadyToMove' && 'bg-indigo-800 hover:bg-indigo-900',
+        gameState === 'BotTurn' &&
+          buttonState === 'NotReadyToMove' &&
+          'disabled:bg-gray-800'
       )}
-      disabled={state === ButtonState.Disabled}
+      disabled={buttonState === 'Disabled' || gameState === 'BotTurn'}
       onClick={onClick}
     />
   );
