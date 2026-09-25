@@ -66,7 +66,8 @@ export default function Page() {
       setCells(getCellsWithState('Disabled'));
       setGameState('NotStarted');
     } else {
-      setCells(getCellsWithState('NotReadyToMove'));
+      const readyCells = getCellsWithState('NotReadyToMove');
+      setCells(readyCells);
       if (
         (whoStart === WhoStartState.Random && Math.random() < 0.5) ||
         whoStart === WhoStartState.Player
@@ -74,7 +75,7 @@ export default function Page() {
         setGameState('PlayerTurn');
       } else {
         setGameState('BotTurn');
-        botMove(getCellsWithState('NotReadyToMove'));
+        botMove(readyCells);
       }
     }
   };

@@ -96,7 +96,7 @@ export function getBestMoves(
   }
 
   let points;
-  if (isBot) {
+  if (!isBot) {
     points = Math.max(...results);
   } else {
     let sum = 0;
