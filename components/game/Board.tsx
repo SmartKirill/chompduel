@@ -19,6 +19,7 @@ export default function Board({
 }: BoardProps) {
   const handleClick = (buttonId: number) => {
     const buttonsStates = [...cells];
+    console.log(buttonsStates);
     const state = buttonsStates[buttonId];
     if (state === 'NotReadyToMove') {
       getCellsToState(
@@ -31,11 +32,6 @@ export default function Board({
     } else if (state === 'ReadyToMove') {
       setGameState('BotTurn');
       getCellsToState(['ReadyToMove'], 'NotReadyToMove', buttonsStates);
-      console.log(
-        'ТИП ДАННЫХ:',
-        Array.isArray(buttonsStates) ? 'Массив' : typeof buttonsStates,
-        buttonsStates
-      );
       handleMove(buttonsStates.indexOf('Selected'), buttonId, buttonsStates);
       setCells(buttonsStates);
       botMove(buttonsStates);
@@ -51,11 +47,10 @@ export default function Board({
   return (
     <div className="grid aspect-square w-full grid-cols-4 grid-rows-4 md:h-full">
       {Array.from({ length: 16 }).map((_, i) => {
-        const buttonId = i + 1;
+        const buttonId = i;
         return (
           <Cell
             key={buttonId}
-            id={buttonId.toString()}
             buttonState={cells[buttonId]}
             gameState={gameState}
             onClick={() => handleClick(buttonId)}
@@ -71,7 +66,7 @@ function getCellsToState(
   newState: ButtonState,
   buttonsStates: ButtonState[]
 ) {
-  for (let id = 1; id < buttonsStates.length; id++) {
+  for (let id = 0; id < buttonsStates.length; id++) {
     if (statesToSet.includes(buttonsStates[id])) {
       buttonsStates[id] = newState;
     }
@@ -80,7 +75,7 @@ function getCellsToState(
 
 function handleSelect(selectedId: number, buttonsStates: ButtonState[]) {
   buttonsStates[selectedId] = 'Selected';
-  const startRow = Math.ceil(selectedId / 4);
+  const startRow = Math.floor(selectedId / 4);
   const directions = [
     [1, true],
     [-1, true],
@@ -88,9 +83,9 @@ function handleSelect(selectedId: number, buttonsStates: ButtonState[]) {
     [-4, false],
   ] as const;
   for (const [step, checkRow] of directions) {
-    for (let id = selectedId + step; id >= 1 && id <= 16; id += step) {
+    for (let id = selectedId + step; id >= 0 && id <= 15; id += step) {
       if (
-        (checkRow && Math.ceil(id / 4) !== startRow) ||
+        (checkRow && Math.floor(id / 4) !== startRow) ||
         buttonsStates[id] === 'Disabled'
       )
         break;

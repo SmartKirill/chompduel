@@ -2,21 +2,14 @@ import { cn } from '@/lib/utils';
 import { type GameState, type ButtonState } from '@/lib/types';
 
 export interface CellProps {
-  id: string;
   buttonState: ButtonState;
   gameState: GameState;
   onClick: () => void;
 }
 
-export default function Cell({
-  id,
-  buttonState,
-  gameState,
-  onClick,
-}: CellProps) {
+export default function Cell({ buttonState, gameState, onClick }: CellProps) {
   return (
     <button
-      id={id}
       className={cn(
         'border border-white/10 transition disabled:bg-black',
         buttonState === 'Selected' && 'bg-indigo-300',

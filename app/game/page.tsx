@@ -4,13 +4,13 @@ import Board from '@/components/game/Board';
 import BackButton from '@/components/BackButton';
 import DepthOfThoughtSlider from '@/components/game/DepthOfThoughtSlider';
 import WhoStartCombobox from '@/components/game/WhoStartCombobox';
-import { getBestMoves, getPossibleMoves } from '@/lib/bot';
+import { getBestMoves } from '@/lib/bot';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { type ButtonState, type GameState, WhoStartState } from '@/lib/types';
 
 function getCellsWithState(state: ButtonState) {
-  return new Array<ButtonState>(17).fill(state);
+  return new Array<ButtonState>(16).fill(state);
 }
 
 export default function Page() {
@@ -30,22 +30,14 @@ export default function Page() {
       }
     }
     const moves: Record<number, Array<number>> = {};
-    const possibleMoves = getPossibleMoves(disableds);
-    for (let i = 0; i < possibleMoves.length; i++) {
-      moves[
-        getBestMoves([...disableds, ...possibleMoves[i]], depthValue[0]) +
-          Math.random() / 1000
-      ] = possibleMoves[i];
-    }
-    const movesKeys = Object.keys(moves);
-    let maxKey = 0;
-    for (let i = 0; i < movesKeys.length; i++) {
-      const key = Number(movesKeys[i]);
-      if (maxKey < key) {
-        maxKey = key;
-      }
-    }
-    const bestMove = moves[maxKey];
+    // const possibleMoves = getPossibleMoves(disableds);
+    // for (let i = 0; i < possibleMoves.length; i++) {
+    //   moves[
+    //     getBestMoves([...disableds, ...possibleMoves[i]], depthValue[0]) +
+    //       Math.random() / 1000
+    //   ] = possibleMoves[i];
+    // }
+    const bestMove = [1, 2];
     setTimeout(
       () => {
         setGameState('PlayerTurn');
