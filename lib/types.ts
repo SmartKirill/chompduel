@@ -1,4 +1,4 @@
-export type ButtonState =
+export type CellState =
   'Selected' | 'ReadyToMove' | 'NotReadyToMove' | 'Disabled';
 
 export type GameState = 'NotStarted' | 'PlayerTurn' | 'BotTurn';

@@ -1,13 +1,13 @@
 import { Dispatch, SetStateAction } from 'react';
 import Cell from '@/components/game/Cell';
-import { ButtonState, GameState } from '@/lib/types';
+import { CellState, GameState } from '@/lib/types';
 
 interface BoardProps {
-  cells: ButtonState[];
-  setCells: Dispatch<SetStateAction<ButtonState[]>>;
+  cells: CellState[];
+  setCells: Dispatch<SetStateAction<CellState[]>>;
   gameState: GameState;
   setGameState: Dispatch<SetStateAction<GameState>>;
-  botMove: (buttonStates: ButtonState[]) => void;
+  botMove: (cellsStates: CellState[]) => void;
 }
 
 export default function Board({
@@ -17,43 +17,43 @@ export default function Board({
   setGameState,
   botMove,
 }: BoardProps) {
-  const handleClick = (buttonId: number) => {
-    const buttonsStates = [...cells];
-    console.log(buttonsStates);
-    const state = buttonsStates[buttonId];
+  const handleClick = (cellId: number) => {
+    const cellsStates = [...cells];
+    console.log(cellsStates);
+    const state = cellsStates[cellId];
     if (state === 'NotReadyToMove') {
       getCellsToState(
         ['Selected', 'ReadyToMove'],
         'NotReadyToMove',
-        buttonsStates
+        cellsStates
       );
-      handleSelect(buttonId, buttonsStates);
-      setCells(buttonsStates);
+      handleSelect(cellId, cellsStates);
+      setCells(cellsStates);
     } else if (state === 'ReadyToMove') {
       setGameState('BotTurn');
-      getCellsToState(['ReadyToMove'], 'NotReadyToMove', buttonsStates);
-      handleMove(buttonsStates.indexOf('Selected'), buttonId, buttonsStates);
-      setCells(buttonsStates);
-      botMove(buttonsStates);
+      getCellsToState(['ReadyToMove'], 'NotReadyToMove', cellsStates);
+      handleMove(cellsStates.indexOf('Selected'), cellId, cellsStates);
+      setCells(cellsStates);
+      botMove(cellsStates);
     } else {
       setGameState('BotTurn');
-      getCellsToState(['ReadyToMove'], 'NotReadyToMove', buttonsStates);
-      buttonsStates[buttonId] = 'Disabled';
-      setCells(buttonsStates);
-      botMove(buttonsStates);
+      getCellsToState(['ReadyToMove'], 'NotReadyToMove', cellsStates);
+      cellsStates[cellId] = 'Disabled';
+      setCells(cellsStates);
+      botMove(cellsStates);
     }
   };
 
   return (
     <div className="grid aspect-square w-full grid-cols-4 grid-rows-4 md:h-full">
       {Array.from({ length: 16 }).map((_, i) => {
-        const buttonId = i;
+        const cellId = i;
         return (
           <Cell
-            key={buttonId}
-            buttonState={cells[buttonId]}
+            key={cellId}
+            cellState={cells[cellId]}
             gameState={gameState}
-            onClick={() => handleClick(buttonId)}
+            onClick={() => handleClick(cellId)}
           />
         );
       })}
@@ -62,19 +62,19 @@ export default function Board({
 }
 
 function getCellsToState(
-  statesToSet: ButtonState[],
-  newState: ButtonState,
-  buttonsStates: ButtonState[]
+  statesToSet: CellState[],
+  newState: CellState,
+  cellsStates: CellState[]
 ) {
-  for (let id = 0; id < buttonsStates.length; id++) {
-    if (statesToSet.includes(buttonsStates[id])) {
-      buttonsStates[id] = newState;
+  for (let id = 0; id < cellsStates.length; id++) {
+    if (statesToSet.includes(cellsStates[id])) {
+      cellsStates[id] = newState;
     }
   }
 }
 
-function handleSelect(selectedId: number, buttonsStates: ButtonState[]) {
-  buttonsStates[selectedId] = 'Selected';
+function handleSelect(selectedId: number, cellsStates: CellState[]) {
+  cellsStates[selectedId] = 'Selected';
   const startRow = Math.floor(selectedId / 4);
   const directions = [
     [1, true],
@@ -86,10 +86,10 @@ function handleSelect(selectedId: number, buttonsStates: ButtonState[]) {
     for (let id = selectedId + step; id >= 0 && id <= 15; id += step) {
       if (
         (checkRow && Math.floor(id / 4) !== startRow) ||
-        buttonsStates[id] === 'Disabled'
+        cellsStates[id] === 'Disabled'
       )
         break;
-      buttonsStates[id] = 'ReadyToMove';
+      cellsStates[id] = 'ReadyToMove';
     }
   }
 }
@@ -97,7 +97,7 @@ function handleSelect(selectedId: number, buttonsStates: ButtonState[]) {
 function handleMove(
   selectedId: number,
   readyToMoveId: number,
-  buttonsStates: ButtonState[]
+  cellsStates: CellState[]
 ) {
   const step =
     (readyToMoveId - selectedId) % 4 === 0
@@ -108,6 +108,6 @@ function handleMove(
         ? 1
         : -1;
   for (let id = selectedId; id !== readyToMoveId + step; id += step) {
-    buttonsStates[id] = 'Disabled';
+    cellsStates[id] = 'Disabled';
   }
 }

@@ -7,14 +7,14 @@ import WhoStartCombobox from '@/components/game/WhoStartCombobox';
 import { getBestMoves } from '@/lib/bot';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
-import { type ButtonState, type GameState, WhoStartState } from '@/lib/types';
+import { type CellState, type GameState, WhoStartState } from '@/lib/types';
 
-function getCellsWithState(state: ButtonState) {
-  return new Array<ButtonState>(16).fill(state);
+function getCellsWithState(state: CellState) {
+  return new Array<CellState>(16).fill(state);
 }
 
 export default function Page() {
-  const [cells, setCells] = useState<ButtonState[]>(
+  const [cells, setCells] = useState<CellState[]>(
     getCellsWithState('Disabled')
   );
   const [gameState, setGameState] = useState<GameState>('NotStarted');
@@ -22,10 +22,10 @@ export default function Page() {
   const [depthValue, setDepthValue] = useState<number[]>([2]);
   const [whoStart, setWhoStart] = useState<WhoStartState>(WhoStartState.Random);
 
-  const botMove = (buttonStates: ButtonState[]) => {
+  const botMove = (cellsStates: CellState[]) => {
     const disableds = new Array<number>();
-    for (let i = 0; i < buttonStates.length; i++) {
-      if (buttonStates[i] === 'Disabled') {
+    for (let i = 0; i < cellsStates.length; i++) {
+      if (cellsStates[i] === 'Disabled') {
         disableds.push(i);
       }
     }
