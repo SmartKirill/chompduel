@@ -1,76 +1,11 @@
-const allMoves = [
-  [1],
-  [2],
-  [3],
-  [4],
-  [5],
-  [6],
-  [7],
-  [8],
-  [9],
-  [10],
-  [11],
-  [12],
-  [13],
-  [14],
-  [15],
-  [16],
-  [1, 2],
-  [1, 2, 3],
-  [1, 2, 3, 4],
-  [2, 3],
-  [2, 3, 4],
-  [3, 4],
-  [5, 6],
-  [5, 6, 7],
-  [5, 6, 7, 8],
-  [6, 7],
-  [6, 7, 8],
-  [7, 8],
-  [9, 10],
-  [9, 10, 11],
-  [9, 10, 11, 12],
-  [10, 11],
-  [10, 11, 12],
-  [11, 12],
-  [13, 14],
-  [13, 14, 15],
-  [13, 14, 15, 16],
-  [14, 15],
-  [14, 15, 16],
-  [15, 16],
-  [1, 5],
-  [1, 5, 9],
-  [1, 5, 9, 13],
-  [5, 9],
-  [5, 9, 13],
-  [9, 13],
-  [2, 6],
-  [2, 6, 10],
-  [2, 6, 10, 14],
-  [6, 10],
-  [6, 10, 14],
-  [10, 14],
-  [3, 7],
-  [3, 7, 11],
-  [3, 7, 11, 15],
-  [7, 11],
-  [7, 11, 15],
-  [11, 15],
-  [4, 8],
-  [4, 8, 12],
-  [4, 8, 12, 16],
-  [8, 12],
-  [8, 12, 16],
-  [12, 16],
-];
+import { CellState } from '@/lib/types';
 
 export function getBestMoves(
-  disableds: number[],
+  cellsStates: CellState[],
   maxDepth: number,
   depth: number = 0
 ) {
-  const possibleMoves = getPossibleMoves(disableds);
+  const possibleMoves = getPossibleMoves(cellsStates);
   const possibleMovesLength = possibleMoves.length;
   const isBot = depth % 2 === 0;
   if (possibleMovesLength === 0) {
@@ -87,11 +22,7 @@ export function getBestMoves(
 
   const results = Array<number>();
   for (let i = 0; i < possibleMovesLength; i++) {
-    const result = getBestMoves(
-      [...disableds, ...possibleMoves[i]],
-      maxDepth,
-      depth + 1
-    );
+    const result = getBestMoves([...cellsStates], maxDepth, depth + 1);
     results.push(result);
   }
 
@@ -108,8 +39,88 @@ export function getBestMoves(
   return points;
 }
 
-export function getPossibleMoves(disableds: number[]): Array<Array<number>> {
-  return allMoves
-    .filter((singleMove) => !singleMove.some((num) => disableds.includes(num)))
-    .map((innerArray) => [...innerArray]);
+function getPossibleMovesBit(cellsStates: number): Uint16Array {
+  const possibleMoves = new Uint16Array(64);
+  let countOfMoves = 0;
+  for (let i = 0; i < 16; i++) {
+    if ((cellsStates & (1 << i)) === 0) {
+      possibleMoves[countOfMoves] = 1 << i;
+      countOfMoves++;
+      const row = i >> 2;
+      const column = i & 3;
+      if (row < 3 && (cellsStates & (1 << (i + 1))) === 0) {
+        possibleMoves[countOfMoves] = (1 << i) | (1 << (i + 1));
+        countOfMoves++;
+        if (row < 2 && (cellsStates & (1 << (i + 2))) === 0) {
+          possibleMoves[countOfMoves] =
+            (1 << i) | (1 << (i + 1)) | (1 << (i + 2));
+          countOfMoves++;
+          if (row < 1 && (cellsStates & (1 << (i + 3))) === 0) {
+            possibleMoves[countOfMoves] =
+              (1 << i) | (1 << (i + 1)) | (1 << (i + 2)) | (1 << (i + 3));
+            countOfMoves++;
+          }
+        }
+      }
+      if (column < 3 && (cellsStates & (1 << (i + 4))) === 0) {
+        possibleMoves[countOfMoves] = (1 << i) | (1 << (i + 4));
+        countOfMoves++;
+        if (column < 2 && (cellsStates & (1 << (i + 8))) === 0) {
+          possibleMoves[countOfMoves] =
+            (1 << i) | (1 << (i + 4)) | (1 << (i + 8));
+          countOfMoves++;
+          if (column < 1 && (cellsStates & (1 << (i + 12))) === 0) {
+            possibleMoves[countOfMoves] =
+              (1 << i) | (1 << (i + 4)) | (1 << (i + 8)) | (1 << (i + 12));
+            countOfMoves++;
+          }
+        }
+      }
+    }
+  }
+  return possibleMoves;
+}
+
+function getPossibleMoves(cellsStates: CellState[]): Array<Array<number>> {
+  let possibleMoves = Array<Array<number>>();
+  for (let i = 0; i < 16; i++) {
+    const row = Math.floor(i / 4);
+    const column = i % 4;
+    if (cellsStates[i] === 'Disabled') {
+      possibleMoves.push([i]);
+      possibleMoves = [
+        ...possibleMoves,
+        ...getPossibleMovesForCell(i, row, 1, cellsStates),
+      ];
+      possibleMoves = [
+        ...possibleMoves,
+        ...getPossibleMovesForCell(i, column, 4, cellsStates),
+      ];
+    }
+  }
+  return possibleMoves;
+}
+
+function getPossibleMovesForCell(
+  cellNum: number,
+  axis: number,
+  step: number,
+  cellsStates: CellState[]
+): Array<Array<number>> {
+  const possibleMoves = Array<Array<number>>();
+  if (axis < 3 && cellsStates[cellNum + step] === 'Disabled') {
+    possibleMoves.push([cellNum, cellNum + step]);
+    if (axis < 2 && cellsStates[cellNum + step * 2] === 'Disabled') {
+      possibleMoves.push([cellNum, cellNum + step, cellNum + step * 2]);
+      if (axis < 1 && cellsStates[cellNum + step * 3] === 'Disabled') {
+        possibleMoves.push([
+          cellNum,
+          cellNum + step,
+          cellNum + step * 2,
+          cellNum + step * 3,
+        ]);
+      }
+    }
+  }
+  return possibleMoves;
 }
