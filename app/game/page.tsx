@@ -4,7 +4,7 @@ import Board from '@/components/game/Board';
 import BackButton from '@/components/BackButton';
 import DepthOfThoughtSlider from '@/components/game/DepthOfThoughtSlider';
 import WhoStartCombobox from '@/components/game/WhoStartCombobox';
-import { getBestMoves } from '@/lib/bot';
+import { getBestStateOfTheBoard } from '@/lib/bot';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { type CellState, type GameState, WhoStartState } from '@/lib/types';
@@ -23,31 +23,14 @@ export default function Page() {
   const [whoStart, setWhoStart] = useState<WhoStartState>(WhoStartState.Random);
 
   const botMove = (cellsStates: CellState[]) => {
-    const disableds = new Array<number>();
-    for (let i = 0; i < cellsStates.length; i++) {
-      if (cellsStates[i] === 'Disabled') {
-        disableds.push(i);
-      }
-    }
-    const moves: Record<number, Array<number>> = {};
-    // const possibleMoves = getPossibleMoves(disableds);
-    // for (let i = 0; i < possibleMoves.length; i++) {
-    //   moves[
-    //     getBestMoves([...disableds, ...possibleMoves[i]], depthValue[0]) +
-    //       Math.random() / 1000
-    //   ] = possibleMoves[i];
-    // }
-    const bestMove = [1, 2];
+    const newBestBoardState = getBestStateOfTheBoard(
+      [...cellsStates],
+      depthValue[0]
+    );
     setTimeout(
       () => {
         setGameState('PlayerTurn');
-        setCells((prev) => {
-          const cells = [...prev];
-          for (let i = 0; i < bestMove.length; i++) {
-            cells[bestMove[i]] = 'Disabled';
-          }
-          return cells;
-        });
+        setCells(newBestBoardState);
       },
       Math.ceil(Math.random() * 400 + 400)
     );

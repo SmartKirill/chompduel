@@ -19,7 +19,6 @@ export default function Board({
 }: BoardProps) {
   const handleClick = (cellId: number) => {
     const cellsStates = [...cells];
-    console.log(cellsStates);
     const state = cellsStates[cellId];
     if (state === 'NotReadyToMove') {
       getCellsToState(
