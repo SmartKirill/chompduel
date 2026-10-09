@@ -26,9 +26,13 @@ export default function DepthOfThoughtSlider({
         id="depth-of-thought-slider"
         defaultValue={value}
         max={7}
-        min={0}
+        min={1}
         step={1}
-        disabled={gameState !== 'NotStarted'}
+        disabled={
+          gameState !== 'NotStarted' &&
+          gameState !== 'BotWin' &&
+          gameState !== 'PlayerWin'
+        }
         onValueChange={(value) => setValue(value)}
       />
     </div>

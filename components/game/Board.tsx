@@ -33,13 +33,21 @@ export default function Board({
       getCellsToState(['ReadyToMove'], 'NotReadyToMove', cellsStates);
       handleMove(cellsStates.indexOf('Selected'), cellId, cellsStates);
       setCells(cellsStates);
-      botMove(cellsStates);
+      if (cellsStates.includes('NotReadyToMove')) {
+        botMove(cellsStates);
+      } else {
+        setGameState('BotWin');
+      }
     } else {
       setGameState('BotTurn');
       getCellsToState(['ReadyToMove'], 'NotReadyToMove', cellsStates);
       cellsStates[cellId] = 'Disabled';
       setCells(cellsStates);
-      botMove(cellsStates);
+      if (cellsStates.includes('NotReadyToMove')) {
+        botMove(cellsStates);
+      } else {
+        setGameState('BotWin');
+      }
     }
   };
 

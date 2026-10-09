@@ -29,15 +29,23 @@ export default function Page() {
     );
     setTimeout(
       () => {
-        setGameState('PlayerTurn');
         setCells(newBestBoardState);
+        if (newBestBoardState.includes('NotReadyToMove')) {
+          setGameState('PlayerTurn');
+        } else {
+          setGameState('PlayerWin');
+        }
       },
       Math.ceil(Math.random() * 400 + 400)
     );
   };
 
   const handleGameToggle = () => {
-    if (gameState !== 'NotStarted') {
+    if (
+      gameState !== 'NotStarted' &&
+      gameState !== 'BotWin' &&
+      gameState !== 'PlayerWin'
+    ) {
       setCells(getCellsWithState('Disabled'));
       setGameState('NotStarted');
     } else {
@@ -50,7 +58,9 @@ export default function Page() {
         setGameState('PlayerTurn');
       } else {
         setGameState('BotTurn');
+        console.time('bot');
         botMove(readyCells);
+        console.timeEnd('bot');
       }
     }
   };
@@ -59,7 +69,15 @@ export default function Page() {
     <div className="flex h-screen w-full flex-col bg-gray-900 text-white md:flex-row">
       <BackButton className="m-2" />
       <div className="flex h-full w-full items-center justify-center p-2 md:w-2/3 md:p-4">
-        <div className="relative w-full max-w-80 overflow-hidden rounded-2xl shadow-2xl md:h-full md:max-w-fit">
+        <div
+          className={cn(
+            'relative w-full max-w-80 overflow-hidden rounded-2xl shadow-2xl md:h-full md:max-w-fit',
+            gameState === 'BotWin' &&
+              'shadow-[0_0_30px_5px_rgba(239,68,68,0.4)]',
+            gameState === 'PlayerWin' &&
+              'shadow-[0_0_30px_5px_rgba(34,197,94,0.4)]'
+          )}
+        >
           <Board
             cells={cells}
             setCells={setCells}
@@ -84,11 +102,17 @@ export default function Page() {
             'mt-auto w-full rounded-lg p-2 font-bold transition hover:scale-[1.02] md:hover:scale-105',
             gameState !== 'NotStarted'
               ? 'bg-amber-700 hover:bg-amber-800'
-              : 'bg-blue-700 hover:bg-blue-800'
+              : 'bg-blue-700 hover:bg-blue-800',
+            (gameState === 'BotWin' || gameState === 'PlayerWin') &&
+              'bg-green-600 hover:bg-green-700'
           )}
           onClick={handleGameToggle}
         >
-          {gameState !== 'NotStarted' ? 'Сдаться' : 'Начать'}
+          {gameState === 'PlayerWin' || gameState === 'BotWin'
+            ? 'Новая игра'
+            : gameState !== 'NotStarted'
+              ? 'Сдаться'
+              : 'Начать'}
         </button>
       </div>
     </div>

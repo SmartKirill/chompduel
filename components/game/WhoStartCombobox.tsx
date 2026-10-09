@@ -27,7 +27,11 @@ export default function WhoStartCombobox({
       <Combobox
         id="who-start-combobox"
         items={comboboxItems}
-        disabled={gameState !== 'NotStarted'}
+        disabled={
+          gameState !== 'NotStarted' &&
+          gameState !== 'BotWin' &&
+          gameState !== 'PlayerWin'
+        }
         onValueChange={(value) => {
           setValue(value as WhoStartState);
         }}
