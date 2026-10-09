@@ -68,9 +68,9 @@ export default function Page() {
         setGameState('PlayerTurn');
       } else {
         setGameState('BotTurn');
-        console.time('bot');
+        // console.time('bot');
         botMove(readyCells);
-        console.timeEnd('bot');
+        // console.timeEnd('bot');
       }
     }
   };
