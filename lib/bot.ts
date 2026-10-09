@@ -17,8 +17,8 @@ export function getBestStateOfTheBoard(
   let bestPointsOfMove = -10;
   for (let i = 0; i < possibleMoves[64]; i++) {
     const move = possibleMoves[i];
-    const pointsOfMove = getPointsOfMove(cellsStatesBit | move, depth - 1);
-    console.log(pointsOfMove);
+    const pointsOfMove =
+      getPointsOfMove(cellsStatesBit | move, depth - 1) + Math.random();
     if (pointsOfMove > bestPointsOfMove) {
       bestPointsOfMove = pointsOfMove;
       bestMove = move;
@@ -43,7 +43,7 @@ function getPointsOfMove(
   }
 
   if (depth === 0) {
-    return 0.3;
+    return 0;
   }
 
   const possibleMoves = getPossibleMoves(cellsStates, depth);
