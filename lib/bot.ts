@@ -14,10 +14,11 @@ export function getBestStateOfTheBoard(
   }
   const possibleMoves = getPossibleMoves(cellsStatesBit, depth);
   let bestMove = possibleMoves[0];
-  let bestPointsOfMove = -100;
+  let bestPointsOfMove = -10;
   for (let i = 0; i < possibleMoves[64]; i++) {
     const move = possibleMoves[i];
-    const pointsOfMove = getPointsOfMove(cellsStatesBit | move, depth - 1);
+    const pointsOfMove =
+      getPointsOfMove(cellsStatesBit | move, depth - 1) + Math.random();
     if (pointsOfMove > bestPointsOfMove) {
       bestPointsOfMove = pointsOfMove;
       bestMove = move;
@@ -34,22 +35,22 @@ function getPointsOfMove(
   cellsStates: number,
   depth: number,
   isBot: number = 0,
-  alpha: number = -100,
-  beta: number = 100
+  alpha: number = -10,
+  beta: number = 10
 ): number {
   if (cellsStates === 65535) {
     return isBot ? 1 : -1;
   }
 
   if (depth === 0) {
-    return 0.3;
+    return 0;
   }
 
   const possibleMoves = getPossibleMoves(cellsStates, depth);
   const lengthOfPossibleMoves = possibleMoves[64];
   const sign = (isBot << 1) - 1;
 
-  let finalPointsOfMove = -100 * sign;
+  let finalPointsOfMove = -10 * sign;
   for (let i = 0; i < lengthOfPossibleMoves; i++) {
     const pointsOfMove = getPointsOfMove(
       cellsStates | possibleMoves[i],

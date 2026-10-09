@@ -5,7 +5,7 @@ import BackButton from '@/components/BackButton';
 import DepthOfThoughtSlider from '@/components/game/DepthOfThoughtSlider';
 import WhoStartCombobox from '@/components/game/WhoStartCombobox';
 import { getBestStateOfTheBoard } from '@/lib/bot';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { type CellState, type GameState, WhoStartState } from '@/lib/types';
 
@@ -14,20 +14,27 @@ function getCellsWithState(state: CellState) {
 }
 
 export default function Page() {
+  const timerToMoveRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const [cells, setCells] = useState<CellState[]>(
     getCellsWithState('Disabled')
   );
   const [gameState, setGameState] = useState<GameState>('NotStarted');
-
   const [depthValue, setDepthValue] = useState<number[]>([2]);
   const [whoStart, setWhoStart] = useState<WhoStartState>(WhoStartState.Random);
+
+  useEffect(() => {
+    return () => {
+      if (timerToMoveRef.current) clearTimeout(timerToMoveRef.current);
+    };
+  }, []);
 
   const botMove = (cellsStates: CellState[]) => {
     const newBestBoardState = getBestStateOfTheBoard(
       [...cellsStates],
       depthValue[0]
     );
-    setTimeout(
+    timerToMoveRef.current = setTimeout(
       () => {
         setCells(newBestBoardState);
         if (newBestBoardState.includes('NotReadyToMove')) {
@@ -46,6 +53,9 @@ export default function Page() {
       gameState !== 'BotWin' &&
       gameState !== 'PlayerWin'
     ) {
+      if (timerToMoveRef.current) {
+        clearTimeout(timerToMoveRef.current);
+      }
       setCells(getCellsWithState('Disabled'));
       setGameState('NotStarted');
     } else {
@@ -58,9 +68,9 @@ export default function Page() {
         setGameState('PlayerTurn');
       } else {
         setGameState('BotTurn');
-        console.time('bot');
+        // console.time('bot');
         botMove(readyCells);
-        console.timeEnd('bot');
+        // console.timeEnd('bot');
       }
     }
   };
